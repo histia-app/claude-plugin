@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "stolos": {
+      "type": "http",
+      "url": "https://app.stolos.net/mcp",
+      "oauth": {
+        "scopes": "stolos:read stolos:generate"
+      }
+    }
+  }
+}

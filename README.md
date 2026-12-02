@@ -1,0 +1,14 @@
+# Stolos for Claude
+
+Search for existing company memos, read and summarize them, or research a company and save a new memo. Requires a Stolos account. Available actions depend on your account permissions.
+
+## Test in Claude Code
+
+Run these commands from this plugin directory.
+
+```sh
+claude plugin validate . --strict
+claude --plugin-dir .
+```
+
+In the session, run `/mcp` and sign in to Stolos. Try `/stolos:search`, `/stolos:get`, and `/stolos:generate`. Generating a memo can save it to Stolos, so use a test account with permission to generate memos.
