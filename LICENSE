@@ -1,21 +1,21 @@
 Copyright (c) 2026 Histia. All rights reserved.
 
-PROPRIETARY SOFTWARE LICENSE
+STOLOS CLAUDE PLUGIN LICENSE
 
-This software and its source code are proprietary and confidential
-and are the exclusive property of Histia.
+Histia grants you a non-exclusive, non-transferable, royalty-free
+license to download, install, and use the Stolos Claude plugin
+for your personal or internal business purposes.
 
-No permission is granted to any person or entity to:
-- copy or reproduce the source code;
-- modify or create derivative works;
-- redistribute or publish the software or source code;
-- upload or transfer the software to personal or third-party repositories;
-- use the software for personal, educational, commercial, or other
-  purposes outside authorized work for Histia;
+Histia authorizes Anthropic to review, test, list, and make the
+plugin available to users through the Claude Directory, subject
+to Anthropic's Software Directory Terms.
 
-unless expressly authorized in writing by Histia.
+Except as expressly permitted by this license or applicable law,
+you may not modify the plugin, create derivative works, redistribute
+it, sublicense it, or sell it without Histia's prior written permission.
 
-Access to this repository does not grant any license or ownership rights
-to the software or its source code.
+Access to the Stolos service is subject to its applicable terms.
+This license grants no ownership rights in the plugin and does
+not extend to the Stolos backend or its source code.
 
 All rights not expressly granted are reserved by Histia.
