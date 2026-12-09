@@ -11,4 +11,10 @@ claude plugin validate . --strict
 claude --plugin-dir .
 ```
 
-In the session, run `/mcp` and sign in to Stolos. Try `/stolos:search`, `/stolos:get`, and `/stolos:generate`. Generating a memo can save it to Stolos, so use a test account with permission to generate memos.
+In the session, run `/mcp` and sign in to Stolos. Use the full command with a company name or website.
+
+- Find an existing memo link with `/stolos:search Acme`.
+- Read an existing memo with `/stolos:get Acme`.
+- Generate a memo with `/stolos:generate Acme`.
+
+Generating a memo can save it to Stolos, so use a test account with permission to generate memos.
