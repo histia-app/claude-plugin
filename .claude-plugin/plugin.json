@@ -1,8 +1,8 @@
 {
   "name": "stolos",
   "displayName": "Stolos",
-  "version": "0.1.1",
-  "description": "Find, read, and generate company memos with Stolos.",
+  "version": "0.1.2",
+  "description": "Every Startup, before everyone else. Find, read, and generate company memos with Stolos.",
   "author": {
     "name": "Stolos"
   },
