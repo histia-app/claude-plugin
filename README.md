@@ -1,6 +1,6 @@
 # Stolos for Claude
 
-<img src="./assets/logo.png" alt="Stolos logo" width="120">
+<img src="./.claude-plugin/icon.png" alt="Stolos logo" width="120">
 
 **Every Startup, before everyone else**
 
@@ -8,6 +8,11 @@
 - 한국어 — 모든 스타트업을 누구보다 먼저
 
 Search for existing company memos, read and summarize them, or research a company and save a new memo. Requires a Stolos account. Available actions depend on your account permissions.
+
+## Legal
+
+- [Privacy Policy](https://app.stolos.net/privacy)
+- [Terms of Service](https://app.stolos.net/terms-of-service)
 
 ## Test in Claude Code
 

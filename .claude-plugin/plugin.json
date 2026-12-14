@@ -7,5 +7,7 @@
     "name": "Stolos"
   },
   "homepage": "https://app.stolos.net/",
-  "icon": "./assets/logo.png"
+  "privacyPolicyUrl": "https://app.stolos.net/privacy",
+  "termsOfServiceUrl": "https://app.stolos.net/terms-of-service",
+  "icon": "./.claude-plugin/icon.png"
 }
