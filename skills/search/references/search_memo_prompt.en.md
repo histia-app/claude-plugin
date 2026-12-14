@@ -8,7 +8,7 @@ Find the Stolos link for one existing Long memo. Reply in the user's language.
 2. Call `search_company` with `title` and `websiteUrl`. Include `linkedinUrl` only if it is a verified LinkedIn company page for the same company.
 3. Read `structuredContent.status` and act on the outcome:
    - `matched`: show the returned `companyUrl` exactly as provided.
-   - `not_found`: use the tool's message to explain where no Long memo was found and suggest `/stolos:generate`.
+   - `not_found`: explain the result using the tool's message and offer to generate a Long memo.
    - `ambiguous` or `needs_precision`: explain what needs clarification and wait for the user's answer.
    - Tool error: explain the failure using the tool's message. For a rate limit, tell the user when they can retry if `retryAfterSeconds` is present.
 
