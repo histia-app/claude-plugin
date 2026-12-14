@@ -1,6 +1,6 @@
 # Stolos for Claude
 
-<img src="./.claude-plugin/icon.png" alt="Stolos logo" width="120">
+![Stolos logo](./.claude-plugin/icon.png)
 
 **Every Startup, before everyone else**
 
@@ -14,19 +14,8 @@ Search for existing company memos, read and summarize them, or research a compan
 - [Privacy Policy](https://app.stolos.net/privacy)
 - [Terms of Service](https://app.stolos.net/terms-of-service)
 
-## Test in Claude Code
+## What you can do
 
-Run these commands from this plugin directory.
-
-```sh
-claude plugin validate . --strict
-claude --plugin-dir .
-```
-
-In the session, run `/mcp` and sign in to Stolos. Use the full command with a company name or website.
-
-- Find an existing memo link with `/stolos:search Acme`.
-- Read an existing memo with `/stolos:get Acme`.
-- Generate a memo with `/stolos:generate Acme`.
-
-Generating a memo can save it to Stolos, so use a test account with permission to generate memos.
+- Find the Stolos link for an existing company Memo.
+- Read a Memo or ask for a summary grounded in its sources.
+- Research a company and save a new Memo in English and French if your Stolos account allows it.
