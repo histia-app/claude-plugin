@@ -219,21 +219,9 @@ Go through this list and fix what fails:
 ## Step 5 — Save and show the link
 
 If the user asked for a draft only, present the draft in chat. Otherwise, call `submit_memo` only now, once steps 1 to 4 are done. Make a single call that carries:
-- `title`, `websiteUrl`, and `linkedinUrl` (when present) verified in step 0;
-- one structured Long memo in English (`EN.LONG`) and one in French (`FR.LONG`), with all their sources.
-
-```
-submit_memo({
-  title: "<verified company title>",
-  websiteUrl: "<verified company website>",
-  linkedinUrl: "<verified LinkedIn company URL, omit this field when absent>",
-  memos: {
-    EN: { LONG: LongMemo },
-    FR: { LONG: LongMemo }
-  },
-  sources: [{ url: "<source URL>" }]
-})
-```
+- the verified company name and official website in `title` and `websiteUrl`, plus `linkedinUrl` if step 0 confirmed one;
+- a complete English Long memo in `memos.EN.LONG` and a complete French Long memo in `memos.FR.LONG`;
+- a top-level `sources` list with one `url` field per source entry.
 
 Use the tool's input schema and the Long reference below. Stolos derives FLASH and NANO internally. Put each field and each source where the schema expects it, and never drop sources to fit the schema. Top-level `sources` accepts `{ url }` objects. Both sets carry the same identifiers, keys, enum values and URLs; only the text is translated (step 3). To keep the call within size limits: quotes of 300 characters at most, no copies of whole pages.
 
@@ -256,82 +244,13 @@ A successful save completes the generation. If a save failed temporarily (`TOOL_
 
 ## Reference — LONG submission
 
-Notation: `T?` = may be `null`; `T[]` = list (`[]` when empty); `Date = {year: int, month: int?, day: int?}`. Fields marked "platform" are set by Stolos: write `null`. `LSrc = {url: string, snippet: string, score: null}`, with a verbatim quote from the source.
+Use the `submit_memo` input schema for the exact field names, allowed values, types, and required fields. Each language's `LONG` value is one complete memo object.
 
-```
-S    = {value: string, sources: LSrc[], has_conflict: bool, conflicting_values: {value: string, source: LSrc}[],
-        score: null}     // at least one source
-F<T> = {raw: string, parsed: T?, sources: LSrc[], has_conflict: bool, conflicting_values: {value: string, source: LSrc}[], score: null}
-       // raw: the value as written in the source ("~50 employees"); parsed: the structured value, null if ambiguous
-Amount      = {value: int, currency: string, value_eur: int?, conversion: {rate: number, date: string}?}
-              // value in major units; value_eur = value when EUR, otherwise null unless you found the historical rate
-AmountRange = {min: int, max: int, currency: string, min_eur: int?, max_eur: int?, conversion: {...}?}
-IntRange    = {min: int, max: int}
-Unc         = {is_uncertain: bool, reason: S?}
-
-{
-  uuid: null,                                              // platform
-  company: {                                               // status, company_type and maturity must be sourced
-    uuid: null, name: S?, previous_names: S[], other_names: S[], other_website_urls: S[],
-    founding_date: F<Date>?, incorporation_date: F<Date>?, headquarters: S?, registered_address: S?, office_locations: S[],
-    website: S?, country: S?, status: F<"Active"|"Closed"|"Acquired"|"Inactive">, status_details: S?, closed_date: F<Date>?,
-    company_type: S with value "STARTUP"|"SME"|"ETI"|"CORPORATE",
-    maturity: F<"PRE_FUNDING"|"PRE_SEED"|"SEED"|"SERIES_A"|"SERIES_B"|"SERIES_C"|"SERIES_D"|"SERIES_E"|"SERIES_F"|"SMALL_COMPANY"|"MEDIUM_COMPANY"|"LARGE_COMPANY"|"VERY_LARGE_COMPANY">,
-    qualification_labels: S[],          // #Deeptech, #Impact, #Licorne…
-    development_score: F<IntRange>?,                       // 1 early-stage … 5 large scale-up
-    industry: S?, employee_count: F<IntRange>?, logo_url: null
-  },
-  social_networks: {platform: string, url: S}[],
-  descriptions: {short: S, medium: S, long: S},
-  sectors: {name: F<Sector>, category: string?}[],         // category: "Primary Sector", "Sub-Sector"…
-  taxonomy: S[],                                           // 4 to 10 keywords of 1 to 4 words; no awards, incubators, funding, company type
-  products: {name: S, description: S?, release_date: F<Date>?, pricing: F<Amount>?, image_url: string?, tags: S[], url: S?}[],
-  legal_entities: {name: S?, commercial_name: S?, registration_number: S?, creation_date: F<Date>?, country: S?,
-                   department_region: S?, address: S?, legal_form: S?, capital: F<Amount>?, entity_type: S?, naf_code: S?,
-                   inpi_url: S?, pappers_url: S?,
-                   status: F<"ACTIVE"|"FILED"|"STRUCK_OFF"|"IN_LIQUIDATION"|"COLLECTIVE_PROCEEDINGS"|"RECEIVERSHIP">?,
-                   description: S?, city: S?, status_date: F<Date>?, status_reason: S?}[],
-  incubators: {name: S, program: S?, start_date: F<Date>?, end_date: F<Date>?, city: S?, notes: string?, logo_url: string?,
-               incubator_type: F<"ACCELERATOR"|"STARTUP_STUDIO"|"INCUBATOR">?, country: S?, campus: S?,
-               relationship_status: S?, thesis: S?, linkedin_url: S?}[],
-  revenues: {revenue: F<Amount>?, profit: F<Amount>?, period: S?, notes: string?}[],
-  funding_rounds: {name: S?, round_type: S?, amount: F<Amount>?, date: F<Date>?, investors: InvestorEntry[],
-                   lead_investor: InvestorEntry?, valuation: F<Amount>?, dilution: F<{value: number}>?,
-                   status: F<"OBTAINED"|"UNCERTAIN"|"GOAL"|"NOT_OBTAINED"|"CANCELLED"|"REFUSED">?,
-                   capital_impact: F<"DILUTIVE"|"NON_DILUTIVE"|"MIXED">?,
-                   funding_type: F<"FUNDRAISING_BRIDGE"|"GRANT"|"SCHOLARSHIP_COMPETITION"|"LOAN"|"PERSONAL_CONTRIBUTION"|"CROWDFUNDING"|"PRIVATE_DONATION"|"EXIT"|"OTHER">?,
-                   mention: S?,                            // competition theme, only for SCHOLARSHIP_COMPETITION
-                   initial_objective: F<Amount>?, uncertainty: Unc?, description: S?}[],
-  total_funding: F<AmountRange>?,                          // min = max for an exact total
-  fund_raising_targets: {name: S?, target_amount: F<Amount>?, date: F<Date>?, was_met: S?, stage: S?, description: S?}[],
-  investors: {name: S,
-              investor_type: F<"VENTURE_CAPITAL"|"GROWTH_CAPITAL"|"FAMILY_OFFICE"|"BUSINESS_ANGEL"|"FOUNDER_RELATIVES"|"CORPORATE_CVC"|"FOUNDATION"|"BANK"|"PUBLIC_INSTITUTION"|"INCUBATOR_STARTUP_STUDIO"|"OTHER">?,
-              country: S?, notable_person: S?, description: S?, logo_url: string?, city: S?, profile_url: S?,
-              biography: S?, linkedin_url: S?, uncertainty: Unc?}[],
-  distinctions: {name: S, date: F<Date>?, issuer: S?, category: S?, is_financial_warning: bool, description: S?,
-                 distinction_type: F<"AWARD"|"CERTIFICATION">?, status: F<"ACTIVE"|"EXPIRED">?, logo_url: string?}[],
-                 // certifications, labels, badges; is_financial_warning: may hide financial support
-  team_members: {name: S, role: S?, linkedin_url: S?, background: S?, is_founder: bool, is_part_time: F<bool>?,
-                 employee_type: S?, badges: string[], start_date: F<Date>?, end_date: F<Date>?,
-                 experience: {description: S, logo_url: string?, organization: S?, role_title: S?,
-                              entry_type: "EDUCATION"|"PROFESSIONAL"|null, is_prestigious: bool}[],
-                 photo_url: string?,
-                 contract_type: F<"COFOUNDER"|"SOLE_FOUNDER"|"EMPLOYEE"|"INTERN"|"APPRENTICE"|"CONTRACTOR"|"MENTOR"|"OTHER">?,
-                 employee_status: F<"ACTIVE"|"LEFT"|"UNKNOWN">?, functions: S[], location: S?,
-                 uncertainty: Unc?}[],
-  job_offers: {title: S, description: S?, date_posted: F<Date>?, location: S?, target_start_date: F<Date>?, is_filled: S?}[],
-  awards: {name: S, date: F<Date>?, prize: F<Amount>?, organization: S?}[],   // competitions won, prizes, rankings
-  trademarks: {name: S, office: S?, filing_date: F<Date>?, description: S?,
-               status: F<"REGISTERED"|"FILED"|"EXPIRED"|"CANCELLED">?, importance: S?, registration_number: S?,
-               covered_countries: S[], expiry_date: F<Date>?, nice_classes: {class_number: int, description: S?}[],
-               lawyer: S?, opposition_notes: S?, registry_urls: S[]}[],
-  news: {name: S?, date: F<Date>?, description: S?}[],
-  section_comments: {company, social_networks, descriptions, sectors, taxonomy, products, legal_entities, incubators,
-                     revenues, funding_rounds, total_funding, fund_raising_targets, investors, distinctions, team_members,
-                     job_offers, awards, trademarks, news, other_findings: S?},   // section-wide notes, caveats and gaps
-  other_findings: {content: S, date: F<Date>?}[],          // 5 to 10 when available
-}
-
-InvestorEntry = {name: S, logo_url: string?, role: F<"LEAD"|"FOLLOWER"|"UNKNOWN">?, amount_invested: F<Amount>?,
-                 linkedin_url: S?, uncertainty: Unc?}
-```
+- Leave the memo and company `uuid` fields and the company's `logo_url` as `null`. Supply sourced company status, type, and maturity in both languages.
+- For sourced text, put the text in `value` and attach at least one source. For a structured fact, put the wording as it appears in the source in `raw` and the structured value in `parsed`. Use `null` for `parsed` when the source is ambiguous. Set `has_conflict` when sources disagree, and record each conflicting value with its own source in `conflicting_values`.
+- For each embedded source, include its `url`, a verbatim `snippet`, and a `null` score. Leave the sourced field's score `null` too. Keep the date year when known and use `null` for an unknown month or day, as described in step 2.
+- Record amounts in major currency units. For EUR, the euro value equals the original amount. For another currency, leave the euro value `null` unless you find a historical exchange rate. Record the conversion rate and date when available. For an exact total, set the range minimum and maximum to the same amount.
+- Use primary and sub-sector categories where supported. Include four to ten taxonomy keywords, each one to four words. Keep awards, incubators, funding, and company type in their own fields. If the evidence supports a `development_score`, use the scale from 1 for early stage to 5 for a large scale-up.
+- Record the competition theme in `mention` only for `SCHOLARSHIP_COMPETITION`. For funding-round investors and the lead investor, use the tool's investor entry fields for name, role, amount invested, and uncertainty. Where uncertainty is recorded, include a sourced reason when available.
+- Use distinctions for certifications, labels, and badges, and flag distinctions that may hide financial support. Use awards for competitions won, prizes, and rankings. Record education and professional experience under the corresponding experience types.
+- Use section comments for notes, caveats, and gaps across the relevant section. Include five to ten other findings when the evidence supports them.
