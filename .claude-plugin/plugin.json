@@ -10,6 +10,5 @@
   "homepage": "https://app.stolos.net/",
   "repository": "https://github.com/histia-app/claude-plugin",
   "privacyPolicyUrl": "https://app.stolos.net/privacy",
-  "termsOfServiceUrl": "https://app.stolos.net/terms-of-service",
-  "icon": "../assets/icon.png"
+  "termsOfServiceUrl": "https://app.stolos.net/terms-of-service"
 }
