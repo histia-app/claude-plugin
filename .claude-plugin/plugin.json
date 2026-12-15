@@ -11,5 +11,5 @@
   "repository": "https://github.com/histia-app/claude-plugin",
   "privacyPolicyUrl": "https://app.stolos.net/privacy",
   "termsOfServiceUrl": "https://app.stolos.net/terms-of-service",
-  "icon": "assets/icon.png"
+  "icon": "../assets/icon.png"
 }
