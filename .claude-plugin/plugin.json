@@ -1,11 +1,11 @@
 {
   "name": "stolos",
   "displayName": "Stolos",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Every Startup, before everyone else. Find, read, and generate company memos with Stolos.",
   "license": "Proprietary",
   "author": {
-    "name": "Stolos"
+    "name": "Histia"
   },
   "homepage": "https://app.stolos.net/",
   "repository": "https://github.com/histia-app/claude-plugin",
