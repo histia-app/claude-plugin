@@ -1,17 +1,15 @@
 {
   "name": "stolos",
   "displayName": "Stolos",
-  "version": "0.1.8",
-  "description": "Spot tomorrow's startups, before everyone else",
+  "version": "0.1.9",
+  "description": "Every Startup, before everyone else. Find, read, and generate company memos with Stolos.",
   "license": "Proprietary",
   "author": {
-    "name": "Histia",
-    "email": "contact@histia.net",
-    "url": "https://app.stolos.net/"
+    "name": "Stolos"
   },
   "homepage": "https://app.stolos.net/",
   "repository": "https://github.com/histia-app/claude-plugin",
   "privacyPolicyUrl": "https://app.stolos.net/privacy",
   "termsOfServiceUrl": "https://app.stolos.net/terms-of-service",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "assets/icon.png"
 }
